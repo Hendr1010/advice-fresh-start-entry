@@ -39,6 +39,7 @@ def main() -> None:
     for phrase in BANNED_PHRASES:
         assert phrase not in lowered, f"advice leans on a banned cliche: {phrase}"
     assert text.count(".") == 1, "advice must be exactly one sentence"
+    assert text.endswith("."), "one sentence must end with a full stop"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     primary = os.path.join(out_dir, "entry.txt")
